@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0d0c17",
-  // The app runs edge to edge on a phone; the header pads itself clear of the notch.
+  // The app runs edge to edge on a phone; the header and main pad themselves clear of
+  // the notch, the home indicator and, in landscape, the rounded corners.
   viewportFit: "cover",
 };
 
@@ -30,8 +31,8 @@ export default async function PlayLayout({ children }: { children: ReactNode }) 
   return (
     <>
       <RegisterServiceWorker />
-      <header className="sticky top-0 z-40 border-b border-ink-200 bg-paper/95 pt-[env(safe-area-inset-top)] backdrop-blur dark:border-ink-800 dark:bg-ink-950/95">
-        <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-3 px-4">
+      <header className="sticky top-0 z-40 border-b border-ink-200 bg-paper/95 pt-[calc(env(safe-area-inset-top)+0.25rem)] backdrop-blur dark:border-ink-800 dark:bg-ink-950/95">
+        <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]">
           <Link
             href="/play"
             className="flex items-center gap-2 font-display text-lg tracking-tight"
@@ -61,7 +62,7 @@ export default async function PlayLayout({ children }: { children: ReactNode }) 
           </div>
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col pt-5 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(2rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]">
         {children}
       </main>
     </>
