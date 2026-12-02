@@ -10,6 +10,7 @@ type RunPageProblem =
   | "deck-locked"
   | "handle-clash"
   | "already-registered"
+  | "run-full"
   | "not-withdrawable"
   | "guest-name"
   | "arena-tag"
@@ -32,6 +33,7 @@ export const RUN_ERRORS: Readonly<
   "deck-locked": "Decks are locked once the event starts.",
   "handle-clash": "That handle is taken by another player. Change yours or ask an admin.",
   "already-registered": "You are already registered.",
+  "run-full": "This event is full.",
   "not-withdrawable": "Entries are fixed once the event starts.",
   "guest-name": "A guest needs a name of up to 60 characters.",
   "arena-tag": "An Arena username needs its tag, like Brayzon#12345.",
@@ -48,6 +50,8 @@ export const RUN_ERRORS: Readonly<
   "swiss-rounds": "Swiss rounds must be a whole number from 0 to 20.",
   "top-cut": "The top cut must be a whole number from 0 to 512.",
   "nothing-to-play": "With no Swiss rounds, the event needs a top cut of at least 2.",
+  "max-players": "Max players must be a whole number from 2 to 1000, or blank for no cap.",
+  "max-below-entrants": "More players have entered than that. Remove some entries first.",
   "not-a-move": "The event cannot move there from where it is.",
   "too-few-entrants": "Check in at least two players to start.",
   "too-many-rounds":

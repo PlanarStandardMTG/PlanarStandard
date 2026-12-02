@@ -60,17 +60,28 @@ export function RegistrationPanel({
   run,
   viewer,
   entrant,
+  full,
   deck,
   decks,
 }: {
   run: Run;
   viewer: Viewer | null;
   entrant: RunEntrant | null;
+  /** The run has reached its cap (E26.37). */
+  full: boolean;
   deck: RunEntrantDeck | null;
   decks: readonly Deck[];
 }) {
   // Once play starts, a player's match card says everything this would.
   if (run.state !== "registration") return null;
+
+  if (full && entrant === null) {
+    return (
+      <section className="rounded-xl border border-ink-200 p-4 text-sm dark:border-ink-800">
+        This event is full.
+      </section>
+    );
+  }
 
   if (viewer === null) {
     return (

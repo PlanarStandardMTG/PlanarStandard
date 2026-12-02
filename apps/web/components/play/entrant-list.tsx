@@ -43,12 +43,17 @@ export function EntrantList({
   const playing = run.state === "running" || run.state === "top_cut";
   const waiting = entrants.filter((e) => !e.checkedIn).map((e) => e.id);
   const listsShown = run.openDecklists && !before && run.state !== "cancelled";
+  const full = run.maxPlayers !== null && entrants.length >= run.maxPlayers;
 
   return (
     <section>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-display text-xl">
-          Entrants <span className="text-base text-ink-500">{entrants.length}</span>
+          Entrants{" "}
+          <span className="text-base text-ink-500">
+            {entrants.length}
+            {run.maxPlayers !== null && ` / ${run.maxPlayers}`}
+          </span>
         </h2>
         {manages && before && waiting.length > 0 && (
           <form action={checkInAction}>
@@ -133,7 +138,12 @@ export function EntrantList({
         </ul>
       )}
 
-      {manages && before && (
+      {manages && before && full && (
+        <p className="mt-4 text-sm text-ink-600 dark:text-ink-400">
+          Full. Raise Max players to add a guest.
+        </p>
+      )}
+      {manages && before && !full && (
         <details className="mt-4 rounded-xl border border-ink-200 p-4 dark:border-ink-800">
           <summary className="cursor-pointer text-sm font-medium">Add a guest</summary>
           <form action={addGuestAction} className="mt-3 space-y-3">

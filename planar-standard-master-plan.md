@@ -1190,7 +1190,8 @@ that, the player is paired anyway (§2.10). A player who drops before round 1 is
 final standings. A dropped player cannot re-enter.
 
 **Registration and rounds.** Registration is open until the organizer starts the run, and nobody is
-added after that: there is no late-entry logic. Rounds have no timer. The organizer starts the next
+added after that: there is no late-entry logic. The organizer may cap entries, and change the cap
+at any time; a full run refuses further entries, and there is no waitlist (E26.37). Rounds have no timer. The organizer starts the next
 round when every result is in.
 
 **Decks.** An entrant picks a saved deck or pastes one, and it locks when the run starts (ADR 013,

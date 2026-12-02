@@ -55,6 +55,7 @@ import { createSessionClient } from "@/lib/supabase/session";
 function readDetails(form: FormData) {
   const startsAt = form.get("startsAt")?.toString() ?? "";
   const description = (form.get("description")?.toString() ?? "").trim();
+  const maxPlayers = form.get("maxPlayers")?.toString().trim() ?? "";
   return {
     name: (form.get("name")?.toString() ?? "").trim(),
     startsAt: startsAt === "" || Number.isNaN(Date.parse(startsAt)) ? null : startsAt,
@@ -62,6 +63,7 @@ function readDetails(form: FormData) {
     swissRounds: Number(form.get("swissRounds") ?? NaN),
     topCut: Number(form.get("topCut") ?? NaN),
     openDecklists: form.get("openDecklists") === "on",
+    maxPlayers: maxPlayers === "" ? null : Number(maxPlayers),
     formatVersionIds: form.getAll("formatVersionId").map(String),
   };
 }
@@ -94,7 +96,7 @@ export async function updateRunAction(form: FormData): Promise<never> {
   const details = started
     ? { ...typed, swissRounds: view.run.swissRounds, topCut: view.run.topCut }
     : typed;
-  const problem = checkRunDetails(details);
+  const problem = checkRunDetails(details, view.entrants.length);
   if (problem !== null) redirect(`/play/events/${runId}/edit?error=${problem}`);
 
   await updateRun(client, runId, details);
@@ -188,6 +190,7 @@ export async function registerAction(form: FormData): Promise<never> {
     entrantId = entrant.id;
   } catch (cause) {
     if (String(cause).includes("23505")) redirect(`${back}?error=already-registered`);
+    if (String(cause).includes("run-full")) redirect(`${back}?error=run-full`);
     throw cause;
   }
   await saveRunEntrantDeck(client, {
@@ -272,10 +275,16 @@ export async function addGuestAction(form: FormData): Promise<never> {
   const check = text.trim() === "" ? null : await checkRunDeck(text, view.run.formatVersionIds);
   if (check !== null && !check.ok) redirect(`${back}?error=${check.problem}`);
 
-  const guest = await addRunGuest(client, runId, {
-    displayName,
-    arenaUsername: arena.arenaUsername,
-  });
+  let guest: Awaited<ReturnType<typeof addRunGuest>>;
+  try {
+    guest = await addRunGuest(client, runId, {
+      displayName,
+      arenaUsername: arena.arenaUsername,
+    });
+  } catch (cause) {
+    if (String(cause).includes("run-full")) redirect(`${back}?error=run-full`);
+    throw cause;
+  }
   if (check !== null) {
     await saveRunEntrantDeck(client, {
       entrantId: guest.id,

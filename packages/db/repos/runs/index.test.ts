@@ -109,6 +109,7 @@ describe.skipIf(!reachable)("repos/runs", () => {
         swissRounds: 3,
         topCut: 0,
         openDecklists: false,
+        maxPlayers: null,
       },
       formatVersionId === "" ? [] : [formatVersionId],
     );
@@ -128,6 +129,7 @@ describe.skipIf(!reachable)("repos/runs", () => {
       swissRounds: 4,
       topCut: 4,
       openDecklists: true,
+      maxPlayers: 16,
     });
     expect(await getRun(as("organizer"), run.id)).toMatchObject({
       name: "Scratch, renamed",
@@ -135,6 +137,7 @@ describe.skipIf(!reachable)("repos/runs", () => {
       swissRounds: 4,
       topCut: 4,
       openDecklists: true,
+      maxPlayers: 16,
     });
     expect(await getRun(anon, run.id)).toBeNull();
     expect(
@@ -157,6 +160,7 @@ describe.skipIf(!reachable)("repos/runs", () => {
         swissRounds: 2,
         topCut: 0,
         openDecklists: false,
+        maxPlayers: null,
       },
       [],
     );

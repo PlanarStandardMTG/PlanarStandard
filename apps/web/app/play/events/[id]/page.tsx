@@ -361,6 +361,7 @@ export default async function RunPage({
             run={run}
             viewer={viewer}
             entrant={mine}
+            full={run.maxPlayers !== null && entrants.length >= run.maxPlayers}
             deck={mine === null ? null : (deckOf.get(mine.id) ?? null)}
             decks={memberDecks}
           />

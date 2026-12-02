@@ -1,7 +1,13 @@
 "use client";
 
 import type { FormatVersion, Run } from "@ps/contracts";
-import { MAX_SWISS_ROUNDS, MAX_TOP_CUT, RUN_NAME_MAX_LENGTH, suggestRounds } from "@ps/core";
+import {
+  MAX_PLAYERS_CAP,
+  MAX_SWISS_ROUNDS,
+  MAX_TOP_CUT,
+  RUN_NAME_MAX_LENGTH,
+  suggestRounds,
+} from "@ps/core";
 import { useState } from "react";
 
 import { useHydrated } from "@/components/ui/hydrated";
@@ -22,8 +28,8 @@ function toLocalInput(iso: string): string {
 
 /**
  * Creating or editing a run (E26.16). Swiss rounds and the top cut are prefilled from
- * MTR Appendix E for the number of players expected, and follow that number until the
- * organizer types their own (§28). The start time is typed in the organizer's zone and
+ * MTR Appendix E for 8 players, then follow Max players (E26.37) until the organizer
+ * types their own (§28). The start time is typed in the organizer's zone and
  * sent as UTC.
  */
 export function RunForm({
@@ -42,7 +48,7 @@ export function RunForm({
 }) {
   const hydrated = useHydrated();
   const initial = run ?? { ...suggestRounds(8), startsAt: null };
-  const [expected, setExpected] = useState(8);
+  const [maxPlayers, setMaxPlayers] = useState(run?.maxPlayers?.toString() ?? "");
   const [structure, setStructure] = useState({
     swissRounds: initial.swissRounds,
     topCut: initial.topCut,
@@ -53,9 +59,12 @@ export function RunForm({
     run?.formatVersionIds ?? versions.filter((v) => v.isCurrent).map((v) => v.id),
   );
 
-  const follow = (players: number) => {
-    setExpected(players);
-    if (!touched) setStructure(suggestRounds(players));
+  const follow = (typed: string) => {
+    setMaxPlayers(typed);
+    const players = Number(typed);
+    if (!touched && Number.isInteger(players) && players >= 2) {
+      setStructure(suggestRounds(players));
+    }
   };
 
   return (
@@ -140,25 +149,27 @@ export function RunForm({
         <span className="text-xs text-ink-500">(shown to everyone once it starts)</span>
       </label>
 
+      <div>
+        <label htmlFor="maxPlayers" className="text-sm font-medium">
+          Max players
+        </label>
+        <input
+          id="maxPlayers"
+          name="maxPlayers"
+          type="number"
+          min={2}
+          max={MAX_PLAYERS_CAP}
+          value={maxPlayers}
+          onChange={(event) => follow(event.target.value)}
+          placeholder="No cap"
+          className={FIELD}
+        />
+      </div>
+
       <fieldset disabled={structureLocked} className="space-y-3">
         <legend className="text-sm font-medium">Structure</legend>
-        {structureLocked ? (
+        {structureLocked && (
           <p className="text-xs text-ink-500 dark:text-ink-400">Locked once the event starts.</p>
-        ) : (
-          <div>
-            <label htmlFor="expected" className="text-xs text-ink-600 dark:text-ink-400">
-              Expected players
-            </label>
-            <input
-              id="expected"
-              type="number"
-              min={2}
-              max={1000}
-              value={expected}
-              onChange={(event) => follow(Number(event.target.value) || 0)}
-              className={FIELD}
-            />
-          </div>
         )}
         <div className="grid grid-cols-2 gap-3">
           <div>

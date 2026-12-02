@@ -45,7 +45,7 @@ see the "Keeping the backlog current" section of `CLAUDE.md`.
 | E23  | Upcoming events                       | 2     | E13.1        | 🚧 17/18 |
 | E24  | Home page                             | 2     | E16.1        | 🚧 7/8   |
 | E25  | Admin: fetching and processing        | 2     | E18.24       | 🚧 6/8   |
-| E26  | Running events on the site            | 11    | E2, E18.11   | 🚧 33/34 |
+| E26  | Running events on the site            | 11    | E2, E18.11   | 🚧 34/35 |
 
 ---
 
@@ -2131,6 +2131,13 @@ anyone who can see the run reads every entrant's list on its page. _AC:_ an open
 private during registration; a closed run's stay private until it is imported, as before.
 _Note:_ added outside the plan (2026-11-27). The lists show as text in the entrant list.
 
+✅ **E26.37 — Max players** · S · Deps: E26.17 — the organizer sets an optional cap when creating or
+editing a run, and can change it at any time. Once entries reach it, nobody else enters, member or
+guest, and the page says the event is full. _AC:_ two entries racing for the last seat cannot both
+land; the cap cannot be set below the entries already in.
+_Note:_ added outside the plan (2026-12-02). It replaces the form's "Expected players", which only
+prefilled the structure and was never saved; Max players now does that prefilling on a new run.
+
 _Removed (2026-10-13):_ E26.29, scheduled jobs, because nothing in a run is timed; and E26.30, looking
 for a game, tabled until running events ships (§28). Their IDs are not reused.
 
@@ -2175,11 +2182,10 @@ can start today, in rough order of how much it unblocks.
   417 decklists, against the 3 in `fixtures/archetype-map/`.
 - E22.4, E22.6, E22.7, E15.4 — issue templates, the fifteen ADRs (`docs/adr/` holds only its README),
   linking the module-doc index, and finishing `CONTRIBUTING.md`.
-- **E26 — running events on the site** is built on the `E26` branch, 33 of 34 stories, and
-  merges to main as a whole. What is left needs a person or a device rather than code: E26.31 in
-  the Supabase dashboard; the _Outstanding:_ checks on E26.23, E26.24 and E26.28 on an Android
-  phone and an iPhone; production's VAPID keys in Vercel; and migrations 0050–0057, pushed to
-  production when the branch merges.
+- **E26 — running events on the site** is merged to main, 34 of 35 stories. What is left needs a
+  person or a device rather than code: E26.31 in the Supabase dashboard; the _Outstanding:_ checks
+  on E26.23, E26.24 and E26.28 on an Android phone and an iPhone; and production's VAPID keys in
+  Vercel.
 
 **Waiting on a person, not on code**
 
@@ -2243,6 +2249,6 @@ The eight parallel streams from §18 are open; the backlog has stopped being a q
 |      |         |      | E23  | 18      | 17   |
 |      |         |      | E24  | 8       | 7    |
 |      |         |      | E25  | 8       | 6    |
-|      |         |      | E26  | 34      | 33   |
+|      |         |      | E26  | 35      | 34   |
 
-**290 of 362 stories done across 26 epics.**
+**291 of 363 stories done across 26 epics.**

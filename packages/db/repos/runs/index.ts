@@ -64,6 +64,7 @@ export interface RunDetails {
   readonly swissRounds: number;
   readonly topCut: number;
   readonly openDecklists: boolean;
+  readonly maxPlayers: number | null;
 }
 
 /** A new draft run under the caller's name. The database chooses its seed. */
@@ -83,6 +84,7 @@ export async function createRun(
       swiss_rounds: details.swissRounds,
       top_cut: details.topCut,
       open_decklists: details.openDecklists,
+      max_players: details.maxPlayers,
     })
     .select("id")
     .single();
@@ -108,6 +110,7 @@ export async function updateRun(
       swiss_rounds: details.swissRounds,
       top_cut: details.topCut,
       open_decklists: details.openDecklists,
+      max_players: details.maxPlayers,
     })
     .eq("id", runId);
   if (error !== null) fail("updateRun", error);

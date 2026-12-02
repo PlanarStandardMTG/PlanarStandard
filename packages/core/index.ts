@@ -328,6 +328,7 @@ export { runEntrantHandle, toParsedEvent } from "./runs/to-parsed-event/index";
 export type { FinishedRun } from "./runs/to-parsed-event/index";
 export {
   checkRunDetails,
+  MAX_PLAYERS_CAP,
   MAX_SWISS_ROUNDS,
   MAX_TOP_CUT,
   RUN_NAME_MAX_LENGTH,

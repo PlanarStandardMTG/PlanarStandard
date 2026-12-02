@@ -38,6 +38,8 @@ export interface Run extends RunStructure {
   readonly description: string | null;
   /** Once the run starts, everyone who can see it reads every entrant's list (E26.36). */
   readonly openDecklists: boolean;
+  /** Entries stop here; null is no cap (E26.37). */
+  readonly maxPlayers: number | null;
   /** The versions decks are checked against, in the organizer's order; the first is the default. */
   readonly formatVersionIds: readonly FormatVersionId[];
   /**

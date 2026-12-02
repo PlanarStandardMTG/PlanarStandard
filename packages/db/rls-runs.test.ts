@@ -410,6 +410,22 @@ describe.skipIf(!online)("RLS — running events on the site", () => {
         .insert({ entrant_id: entrant.get("alice"), arena_username: "Alice#1" });
       expect(error?.code).toBe(REFUSED);
     });
+
+    it("refuses any entry once the run is at its cap (E26.37)", async () => {
+      const cap = async (max: number | null) => {
+        const { error } = await as("organizer")
+          .from("tournament_runs")
+          .update({ max_players: max })
+          .eq("id", runId);
+        expect(error).toBeNull();
+      };
+      await cap(4);
+      const { error } = await as("organizer")
+        .from("run_entrants")
+        .insert({ run_id: runId, display_name: "Walk-in Max" });
+      expect(error?.message).toBe("run-full");
+      await cap(null);
+    });
   });
 
   describe("a round being played", () => {
