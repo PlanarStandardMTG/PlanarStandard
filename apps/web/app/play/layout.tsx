@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description: "Pairings, results and standings for Planar Standard events.",
   manifest: "/play/manifest.webmanifest",
   appleWebApp: { capable: true, title: "PS Play", statusBarStyle: "black-translucent" },
-  icons: { apple: "/play/apple-touch-icon.png" },
+  // Setting `icons` here replaces the root's, `app/icon.svg` included, so it is named again.
+  icons: { icon: "/icon.svg", apple: "/play/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

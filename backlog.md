@@ -2059,8 +2059,9 @@ Chrome offers the install and registers the worker with scope `/play`.
 template and a form to type it, so signing in never leaves the installed app. _AC:_ works in an iOS
 Home Screen app; the link still works in a browser.
 _Outstanding:_ signing in from an iPhone with the app on the Home Screen, which needs the device;
-and production's Magic Link template in the Supabase dashboard, which still sends the link alone
-until `packages/db/templates/magic_link.html` is copied in. Locally the code arrives, is typed on
+and production's Magic Link and Confirm signup templates in the Supabase dashboard, which still
+send the link alone until `packages/db/templates/magic_link.html` and `confirmation.html` are copied
+in (a first sign-in by a new address is sent Confirm signup, not Magic Link). Locally the code arrives, is typed on
 `/play/sign-in` and signs in.
 
 ✅ **E26.25 — My run** · M · Deps: E26.20, E26.23 — your current pairing, your opponent's Arena name
@@ -2095,8 +2096,8 @@ are what it does, and getting either wrong fails silently on one browser.
 Supabase dashboard to suit Resend's 100 a day, and write down how long a session lasts, so an event
 does not run out of sign-in codes. Done in the dashboard; the numbers go in §28.
 _Blocked:_ access to the production Supabase dashboard, to set Authentication → Rate Limits →
-emails sent per hour (§28 suggests 30) and paste `packages/db/templates/magic_link.html` into the
-Magic Link template so the code is sent (E26.24). The session numbers are in §28.
+emails sent per hour (§28 suggests 30) and paste `packages/db/templates/magic_link.html` and
+`confirmation.html` into the Magic Link and Confirm signup templates so the code is sent (E26.24). The session numbers are in §28.
 
 ✅ **E26.32 — An event's page in tabs** · M · Deps: E26.26 — Event Info first (the organizer's
 controls, your match, registration, current standings and entrants), then a tab per round as it is
