@@ -36,7 +36,7 @@ export const RUN_ERRORS: Readonly<
   "run-full": "This event is full.",
   "not-withdrawable": "Entries are fixed once the event starts.",
   "guest-name": "A guest needs a name of up to 60 characters.",
-  "arena-tag": "An Arena username needs its tag, like Brayzon#12345.",
+  "arena-tag": "An Arena username needs its tag, like Jace#12345.",
   "arena-too-long": "That Arena username is too long.",
   "not-running": "That is done while the event is being played.",
   "swiss-rounds-done": "Every Swiss round has been paired.",

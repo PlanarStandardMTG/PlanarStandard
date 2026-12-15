@@ -36,7 +36,7 @@ const ERRORS: Readonly<Record<string, string>> = {
   "handle-reserved": "That handle is reserved.",
   "handle-taken": "Somebody already has that handle.",
   "arena-tag":
-    "An Arena username needs its tag, like Brayzon#12345 — a Direct Challenge needs the whole thing.",
+    "An Arena username needs its tag, like Jace#12345 — a Direct Challenge needs the whole thing.",
   "arena-too-long": "That Arena username is too long.",
   "discord-too-long": "That Discord name is too long.",
   banned: "A banned account cannot edit its profile.",
@@ -211,7 +211,7 @@ export default async function ProfilePage({
                 name="arenaUsername"
                 defaultValue={contacts?.arenaUsername ?? ""}
                 maxLength={CONTACT_NAME_MAX_LENGTH}
-                placeholder="Brayzon#12345"
+                placeholder="Jace#12345"
                 autoComplete="off"
                 className={FIELD}
               />
