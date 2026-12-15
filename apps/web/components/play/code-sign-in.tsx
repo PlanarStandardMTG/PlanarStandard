@@ -57,7 +57,7 @@ export function CodeSignIn({ next }: { next: string }) {
           name="code"
           inputMode="numeric"
           autoComplete="one-time-code"
-          maxLength={7}
+          maxLength={12}
           className={`${FIELD} font-mono tracking-[0.3em]`}
         />
       </div>

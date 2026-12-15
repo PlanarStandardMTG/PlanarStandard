@@ -11,8 +11,9 @@ import { createSessionClient } from "@/lib/supabase/session";
 /**
  * Signing in to the play app with an emailed code (E26.24, §28). A link opens the
  * browser, not the installed app, and on iOS the installed app keeps its own session —
- * so the app asks for the six digits the same email carries, and the session is set
- * where the code is typed. The link in the email still works in a browser.
+ * so the app asks for the code the same email carries, and the session is set
+ * where the code is typed. Its length is the dashboard's Email OTP Length, 6 to 10.
+ * The link in the email still works in a browser.
  */
 
 export interface CodeState {
@@ -52,8 +53,8 @@ export async function codeSignInAction(previous: CodeState, form: FormData): Pro
   }
 
   const token = (form.get("code")?.toString() ?? "").replace(/\s+/g, "");
-  if (!/^\d{6}$/.test(token)) {
-    return { ...previous, error: "The code is the six digits in the email." };
+  if (!/^\d{6,10}$/.test(token)) {
+    return { ...previous, error: "The code is the digits in the email." };
   }
   const { error } = await supabase.auth.verifyOtp({ email: previous.email, token, type: "email" });
   if (error !== null) {
