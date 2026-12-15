@@ -31,18 +31,23 @@
   --color-ink-200: #d8cfbb;
   --color-ink-300: #b3a98f;
   --color-ink-400: #8c8598;
-  --color-ink-500: #6b6678;
-  --color-ink-600: #4f4a5e;
-  --color-ink-700: #3a3650;
-  --color-ink-800: #2b2946;
+  --color-ink-500: #6b666b;
+  --color-ink-600: #4f4a4f;
+  --color-ink-700: #3a363a;
+  --color-ink-800: #2b292b;
   --color-ink-900: #16152a;
+  --color-ink-925: #161516;
   --color-ink-950: #0d0c17;
 
-  --color-paper: #fbf8f1;
+  --color-paper: #fdfcff;
+
+  /* --color-gold-400: #fff; */
+  --color-gold-500: #8a5e0e;
+  --color-gold-700: #8a5e0e;
 
   --color-gold-400: #e3a83b;
-  --color-gold-500: #c98f24;
-  --color-gold-700: #8a5e0e;
+  /* --color-gold-500: #c98f24; */
+  /* --color-gold-700: #8a5e0e; */
 
   --color-eclipse-400: #a792ff;
   --color-eclipse-500: #8e74ff;
@@ -75,5 +80,5 @@
 }
 
 body {
-  @apply bg-ink-50 text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
+  @apply bg-ink-50 text-ink-925 antialiased dark:bg-ink-950 dark:text-ink-100;
 }

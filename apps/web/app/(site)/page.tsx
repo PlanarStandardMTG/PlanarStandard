@@ -65,7 +65,7 @@ export default async function HomePage() {
           <div>
             <SeasonBadge />
             <h1 className="mt-6 font-display text-5xl/[0.98] tracking-tight text-balance sm:text-6xl/[0.95]">
-              Welcome to <em className="text-gold-700 dark:text-gold-400">Planar Standard</em>
+              Welcome to <em className="text-gold-700 dark:text-gold-400">PLANAR STANDARD</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-600 dark:text-ink-300">
               The portal for the community Magic: The Gathering format.

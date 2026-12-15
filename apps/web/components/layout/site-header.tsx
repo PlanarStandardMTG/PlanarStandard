@@ -35,7 +35,7 @@ export async function SiteHeader() {
         >
           <PlanarMark className="size-8 text-gold-700 dark:text-gold-400" />
           <span>
-            Planar <em className="text-gold-700 dark:text-gold-400">Standard</em>
+            <em className="text-gold-700 dark:text-gold-400">PLANAR STANDARD</em>
           </span>
         </Link>
 
