@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { saveProfileContacts } from "../profiles/index";
 import {
   addRunGuest,
   confirmRunResult,
@@ -10,6 +11,7 @@ import {
   getEntrantArenaUsername,
   getRun,
   listLiveRuns,
+  listRunEntrantContacts,
   listRunEntrants,
   listRunPairings,
   listRunResultChanges,
@@ -219,6 +221,21 @@ describe.skipIf(!reachable)("repos/runs", () => {
 
     expect(await getEntrantArenaUsername(as("alice"), guest)).toBeNull();
     expect(await getEntrantArenaUsername(organizer, guest)).toBe("WalkInSam#12345");
+
+    await saveProfileContacts(as("alice"), {
+      profileId: profile("alice"),
+      arenaUsername: "Alice#11111",
+      discordName: "alice",
+    });
+    const seen = await listRunEntrantContacts(organizer, [alice, bob, guest]);
+    expect([...seen]).toEqual([
+      [alice.id, { arenaUsername: "Alice#11111", discordName: "alice" }],
+      [guest.id, { arenaUsername: "WalkInSam#12345", discordName: null }],
+    ]);
+    // Bob is paired with Alice, not the guest.
+    expect([...(await listRunEntrantContacts(as("bob"), [alice, guest])).keys()]).toEqual([
+      alice.id,
+    ]);
 
     await reportRunResult(as("alice"), match?.id ?? "", { p1Wins: 2, p2Wins: 1, draws: 0 });
     expect((await listRunPairings(anon, run.id))[0]).toMatchObject({

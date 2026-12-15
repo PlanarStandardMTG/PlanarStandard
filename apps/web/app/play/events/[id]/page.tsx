@@ -4,6 +4,7 @@ import {
   getEntrantArenaUsername,
   listFormatVersions,
   listMemberDecks,
+  listRunEntrantContacts,
   listRunEntrantDecks,
   listTournamentsByIds,
 } from "@ps/db";
@@ -83,11 +84,12 @@ export default async function RunPage({
   const versionName = new Map(versions.map((v) => [v.id, v.name]));
   const mine =
     viewer === null ? null : (entrants.find((e) => e.profileId === viewer.profile.id) ?? null);
-  const [decks, memberDecks] = await Promise.all([
+  const [decks, memberDecks, contacts] = await Promise.all([
     viewer === null && !run.openDecklists
       ? Promise.resolve([])
       : listRunEntrantDecks(client, run.id),
     viewer === null ? Promise.resolve([]) : listMemberDecks(client, viewer.profile.id),
+    manages ? listRunEntrantContacts(client, entrants) : Promise.resolve(new Map()),
   ]);
   const deckOf = new Map(decks.map((d) => [d.entrantId, d]));
   const [tournament] =
@@ -368,7 +370,13 @@ export default async function RunPage({
 
           <StandingsTable title="Standings" standings={view.standings} entrants={entrants} />
 
-          <EntrantList run={run} entrants={entrants} decks={deckOf} manages={manages} />
+          <EntrantList
+            run={run}
+            entrants={entrants}
+            decks={deckOf}
+            contacts={contacts}
+            manages={manages}
+          />
         </>
       )}
     </div>

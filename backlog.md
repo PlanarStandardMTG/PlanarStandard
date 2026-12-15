@@ -45,7 +45,7 @@ see the "Keeping the backlog current" section of `CLAUDE.md`.
 | E23  | Upcoming events                       | 2     | E13.1        | 🚧 17/18 |
 | E24  | Home page                             | 2     | E16.1        | 🚧 7/8   |
 | E25  | Admin: fetching and processing        | 2     | E18.24       | 🚧 6/8   |
-| E26  | Running events on the site            | 11    | E2, E18.11   | 🚧 34/35 |
+| E26  | Running events on the site            | 11    | E2, E18.11   | 🚧 36/37 |
 
 ---
 
@@ -2139,6 +2139,18 @@ land; the cap cannot be set below the entries already in.
 _Note:_ added outside the plan (2026-12-02). It replaces the form's "Expected players", which only
 prefilled the structure and was never saved; Max players now does that prefilling on a new run.
 
+✅ **E26.38 — A profile in the play app** · S · Deps: E26.15, E26.23 — the header's name opens
+`/play/profile`: handle, Arena username and Discord name, and sign out, which stays in `/play`. The
+registration panel's "set a handle" link goes there too. _AC:_ the installed app never leaves `/play`
+to edit them.
+_Note:_ added outside the plan (2026-12-15). Display name and bio stay on `/dashboard/profile`.
+
+✅ **E26.39 — The organizer sees entrants' contact names** · S · Deps: E26.15, E26.18 — each entrant's
+Arena and Discord names under their name in the entrant list, for the organizer and admins only;
+`listRunEntrantContacts` reads them under the existing `profile_contacts` policies. _AC:_ a player
+sees only their current opponent's, as before.
+_Note:_ added outside the plan (2026-12-15).
+
 _Removed (2026-10-13):_ E26.29, scheduled jobs, because nothing in a run is timed; and E26.30, looking
 for a game, tabled until running events ships (§28). Their IDs are not reused.
 
@@ -2183,7 +2195,7 @@ can start today, in rough order of how much it unblocks.
   417 decklists, against the 3 in `fixtures/archetype-map/`.
 - E22.4, E22.6, E22.7, E15.4 — issue templates, the fifteen ADRs (`docs/adr/` holds only its README),
   linking the module-doc index, and finishing `CONTRIBUTING.md`.
-- **E26 — running events on the site** is merged to main, 34 of 35 stories. What is left needs a
+- **E26 — running events on the site** is merged to main, 36 of 37 stories. What is left needs a
   person or a device rather than code: E26.31 in the Supabase dashboard; the _Outstanding:_ checks
   on E26.23, E26.24 and E26.28 on an Android phone and an iPhone; and production's VAPID keys in
   Vercel.
@@ -2250,6 +2262,6 @@ The eight parallel streams from §18 are open; the backlog has stopped being a q
 |      |         |      | E23  | 18      | 17   |
 |      |         |      | E24  | 8       | 7    |
 |      |         |      | E25  | 8       | 6    |
-|      |         |      | E26  | 35      | 34   |
+|      |         |      | E26  | 37      | 36   |
 
-**291 of 363 stories done across 26 epics.**
+**293 of 365 stories done across 26 epics.**

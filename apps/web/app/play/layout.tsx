@@ -56,9 +56,12 @@ export default async function PlayLayout({ children }: { children: ReactNode }) 
                 Sign in
               </Link>
             ) : (
-              <span className="max-w-32 truncate text-ink-600 dark:text-ink-400">
+              <Link
+                href="/play/profile"
+                className="max-w-32 truncate text-ink-600 hover:underline dark:text-ink-400"
+              >
                 {viewer.profile.displayName}
-              </span>
+              </Link>
             )}
           </div>
         </div>

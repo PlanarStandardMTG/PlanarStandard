@@ -27,16 +27,19 @@ function statusOf(entrant: RunEntrant, started: boolean): string {
  * The run's entrants (E26.18). Everyone sees who is in; the organizer also sees each
  * deck's state and checks people in, adds guests and removes entries before the run
  * starts, and drops people once it has. A drop is final: nobody re-enters (§28).
+ * `contacts` holds the Arena and Discord names only the organizer may read.
  */
 export function EntrantList({
   run,
   entrants,
   decks,
+  contacts,
   manages,
 }: {
   run: Run;
   entrants: readonly RunEntrant[];
   decks: ReadonlyMap<string, RunEntrantDeck>;
+  contacts: ReadonlyMap<string, { arenaUsername: string | null; discordName: string | null }>;
   manages: boolean;
 }) {
   const before = run.state === "draft" || run.state === "registration";
@@ -74,6 +77,7 @@ export function EntrantList({
           {entrants.map((entrant) => {
             const deck = decks.get(entrant.id);
             const status = statusOf(entrant, !before);
+            const contact = contacts.get(entrant.id);
             return (
               <li key={entrant.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
                 <span className="min-w-0 flex-1">
@@ -88,6 +92,16 @@ export function EntrantList({
                     <span className="ml-1.5 text-xs text-ink-500">guest</span>
                   )}
                   {status !== "" && <span className="ml-2 text-xs text-ink-500">{status}</span>}
+                  {manages && (
+                    <span className="block text-xs text-ink-500 select-all dark:text-ink-400">
+                      {[
+                        contact?.arenaUsername,
+                        contact?.discordName && `Discord ${contact.discordName}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || "No Arena name"}
+                    </span>
+                  )}
                 </span>
                 {manages && (
                   <span className="text-xs text-ink-500 dark:text-ink-400">

@@ -380,6 +380,64 @@ export async function getEntrantArenaUsername(
 }
 
 /**
+ * Each entrant's Arena and Discord names the caller may see, by entrant: all of them
+ * for the run's organizer (§28). A guest has only an Arena name; an entrant with
+ * neither, or hidden from the caller, is absent.
+ */
+export async function listRunEntrantContacts(
+  client: SupabaseClient,
+  entrants: readonly Pick<RunEntrant, "id" | "profileId">[],
+): Promise<
+  ReadonlyMap<
+    RunEntrantId,
+    { readonly arenaUsername: string | null; readonly discordName: string | null }
+  >
+> {
+  const members = new Map(
+    entrants.flatMap((e) => (e.profileId === null ? [] : [[e.profileId, e.id] as const])),
+  );
+  const guests = entrants.filter((e) => e.profileId === null).map((e) => e.id);
+  const [profiles, guestRows] = await Promise.all([
+    members.size === 0
+      ? { data: [], error: null }
+      : client
+          .from("profile_contacts")
+          .select("profile_id, arena_username, discord_name")
+          .in("profile_id", [...members.keys()]),
+    guests.length === 0
+      ? { data: [], error: null }
+      : client
+          .from("run_guest_contacts")
+          .select("entrant_id, arena_username")
+          .in("entrant_id", guests),
+  ]);
+  if (profiles.error !== null) fail("listRunEntrantContacts", profiles.error);
+  if (guestRows.error !== null) fail("listRunEntrantContacts", guestRows.error);
+
+  const contacts = new Map<
+    RunEntrantId,
+    { readonly arenaUsername: string | null; readonly discordName: string | null }
+  >();
+  for (const row of profiles.data as {
+    profile_id: string;
+    arena_username: string | null;
+    discord_name: string | null;
+  }[]) {
+    const entrantId = members.get(row.profile_id as ProfileId);
+    if (entrantId !== undefined) {
+      contacts.set(entrantId, { arenaUsername: row.arena_username, discordName: row.discord_name });
+    }
+  }
+  for (const row of guestRows.data as { entrant_id: string; arena_username: string }[]) {
+    contacts.set(row.entrant_id as RunEntrantId, {
+      arenaUsername: row.arena_username,
+      discordName: null,
+    });
+  }
+  return contacts;
+}
+
+/**
  * Sets an entrant's deck: the entrant while registration is open, the organizer until
  * the run starts. Locked after that for everyone (0052, ADR 013).
  */

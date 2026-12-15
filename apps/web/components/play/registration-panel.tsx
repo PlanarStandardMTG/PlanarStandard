@@ -129,10 +129,7 @@ export function RegistrationPanel({
     return (
       <section className="rounded-xl border border-ink-200 p-4 text-sm dark:border-ink-800">
         Set a handle on{" "}
-        <Link
-          href="/dashboard/profile"
-          className="font-medium text-eclipse-700 dark:text-eclipse-400"
-        >
+        <Link href="/play/profile" className="font-medium text-eclipse-700 dark:text-eclipse-400">
           your profile
         </Link>{" "}
         to register.
