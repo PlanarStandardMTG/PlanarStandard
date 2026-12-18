@@ -520,18 +520,25 @@ export async function setResultAction(form: FormData): Promise<never> {
 
 /**
  * Pairs the cut's next round, moving the run into the cut first when it is still in
- * Swiss. Seeds come from the final Swiss standings and stay fixed once the cut starts.
+ * Swiss, or re-pairs the latest cut round while nothing in it has a result. Seeds come
+ * from the final Swiss standings and stay fixed once the cut's first round is played.
  */
 export async function pairCutRoundAction(form: FormData): Promise<never> {
   await requireRole("organizer");
   const runId = form.get("runId")?.toString() ?? "";
+  const repair = form.get("repair") === "1";
   const back = `/play/events/${runId}`;
   const client = await createSessionClient();
   const view = await loadRun(client, runId);
   if (view === null) redirect("/play");
-  const { run, entrants, standings, position } = view;
+  const { run, entrants, rounds, standings, position } = view;
 
-  if (run.state === "running") {
+  const latest = rounds.at(-1);
+  if (repair) {
+    if (run.state !== "top_cut" || latest?.kind !== "elimination") {
+      redirect(`${back}?error=not-a-move`);
+    }
+  } else if (run.state === "running") {
     const move = canMoveRun(run, "top_cut", position);
     if (!move.ok) redirect(`${back}?error=${move.reason}`);
     await setRunState(client, runId, "top_cut");
@@ -539,25 +546,26 @@ export async function pairCutRoundAction(form: FormData): Promise<never> {
     redirect(`${back}?error=not-a-move`);
   }
 
-  const seeds = runCutSeeds(standings, run.topCut, position.cutPairings);
+  const number = repair ? (latest?.number ?? position.nextRound) : position.nextRound;
+  const earlier = position.cutPairings.filter((p) => p.round < number);
   const next = nextCutRound({
-    seeds,
+    seeds: runCutSeeds(standings, run.topCut, earlier),
     entrants,
-    pairings: position.cutPairings,
-    round: position.nextRound,
+    pairings: earlier,
+    round: number,
   });
   if (next.kind === "results-missing") redirect(`${back}?error=results-missing`);
   if (next.kind === "finished") redirect(`${back}?done=cut-finished`);
 
-  await postRunRound(
-    client,
-    runId,
-    { number: position.nextRound, kind: "elimination" },
-    next.pairings,
-  );
-  await notifyRoundPaired(runId, position.nextRound);
+  try {
+    await postRunRound(client, runId, { number, kind: "elimination" }, next.pairings);
+  } catch (cause) {
+    if (String(cause).includes("cannot be re-paired")) redirect(`${back}?error=round-has-results`);
+    throw cause;
+  }
+  await notifyRoundPaired(runId, number);
   revalidatePath(back);
-  redirect(`${back}?round=${position.nextRound}&done=paired`);
+  redirect(`${back}?round=${number}&done=${repair ? "repaired" : "paired"}`);
 }
 
 /**

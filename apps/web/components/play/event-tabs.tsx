@@ -12,18 +12,24 @@ export function EventTabs({
   rounds,
   titles,
   active,
+  current,
 }: {
   eventId: string;
   rounds: readonly RunRound[];
   titles: ReadonlyMap<number, string>;
   /** Null is Event Info. */
   active: number | null;
+  /** The round being played, labelled "Current Round" rather than by its title. */
+  current: number | null;
 }) {
   const tabs = [
     { key: "info", label: "Event Info", href: `/play/events/${eventId}`, on: active === null },
     ...rounds.map((round) => ({
       key: round.id,
-      label: titles.get(round.number) ?? `Round ${round.number}`,
+      label:
+        round.number === current
+          ? "Current Round"
+          : (titles.get(round.number) ?? `Round ${round.number}`),
       href: `/play/events/${eventId}?round=${round.number}`,
       on: active === round.number,
     })),

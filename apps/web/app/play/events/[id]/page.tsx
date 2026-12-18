@@ -154,10 +154,25 @@ export default async function RunPage({
     playing && opponent !== null ? await getEntrantArenaUsername(client, opponent) : null;
   // A round nobody has reported in yet can still be re-paired whole.
   const unplayed =
-    latest?.kind === "swiss" &&
+    playing &&
+    latest !== undefined &&
     pairings.every(
       (p) => p.roundId !== latest.id || p.p2EntrantId === null || p.status === "pending",
     );
+
+  const myMatch = mine !== null && playing && (
+    <MyMatch
+      me={mine}
+      pairing={myPairing}
+      roundTitle={latest === undefined ? null : (view.titles.get(latest.number) ?? null)}
+      opponent={opponent}
+      opponentArena={opponentArena}
+      standing={view.standings.find((s) => s.entrantId === mine.id) ?? null}
+      controls={myPairing === null ? null : controlsFor(myPairing)}
+      notifications={vapidKey === undefined ? null : <NotificationsButton publicKey={vapidKey} />}
+    />
+  );
+  const currentRound = playing ? (latest?.number ?? null) : null;
 
   return (
     <div className="space-y-6">
@@ -205,17 +220,19 @@ export default async function RunPage({
           rounds={rounds}
           titles={view.titles}
           active={tabRound?.number ?? null}
+          current={currentRound}
         />
       )}
 
       {tabRound !== null && (
         <>
+          {tabRound.number === currentRound && myMatch}
           <RoundList
             rounds={[tabRound]}
             pairings={pairings}
             entrants={entrants}
             controls={(pairing) =>
-              // A player's own match is reported from the card on Event Info.
+              // A player's own match is reported from their card.
               pairing.id === myPairing?.id && !manages ? null : controlsFor(pairing)
             }
           />
@@ -269,11 +286,17 @@ export default async function RunPage({
                       <button className={PRIMARY}>Pair round {position.nextRound}</button>
                     </form>
                   )}
-                {run.state === "running" && unplayed && (
-                  <form action={pairRoundAction}>
+                {unplayed && (
+                  <form
+                    action={latest?.kind === "elimination" ? pairCutRoundAction : pairRoundAction}
+                  >
                     <input type="hidden" name="runId" value={run.id} />
                     <input type="hidden" name="repair" value="1" />
-                    <button className={SECONDARY}>Re-pair round {latest?.number}</button>
+                    <button className={SECONDARY}>
+                      {latest?.kind === "elimination"
+                        ? `Re-pair the ${view.titles.get(latest.number) ?? "top cut"}`
+                        : `Re-pair round ${latest?.number}`}
+                    </button>
                   </form>
                 )}
                 {swissCanEnd && (
@@ -344,20 +367,7 @@ export default async function RunPage({
             </section>
           )}
 
-          {mine !== null && playing && (
-            <MyMatch
-              me={mine}
-              pairing={myPairing}
-              roundTitle={latest === undefined ? null : (view.titles.get(latest.number) ?? null)}
-              opponent={opponent}
-              opponentArena={opponentArena}
-              standing={view.standings.find((s) => s.entrantId === mine.id) ?? null}
-              controls={myPairing === null ? null : controlsFor(myPairing)}
-              notifications={
-                vapidKey === undefined ? null : <NotificationsButton publicKey={vapidKey} />
-              }
-            />
-          )}
+          {myMatch}
 
           <RegistrationPanel
             run={run}

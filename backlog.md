@@ -45,7 +45,7 @@ see the "Keeping the backlog current" section of `CLAUDE.md`.
 | E23  | Upcoming events                       | 2     | E13.1        | 🚧 17/18 |
 | E24  | Home page                             | 2     | E16.1        | 🚧 7/8   |
 | E25  | Admin: fetching and processing        | 2     | E18.24       | 🚧 6/8   |
-| E26  | Running events on the site            | 11    | E2, E18.11   | 🚧 36/37 |
+| E26  | Running events on the site            | 11    | E2, E18.11   | 🚧 38/39 |
 
 ---
 
@@ -2151,6 +2151,18 @@ Arena and Discord names under their name in the entrant list, for the organizer 
 sees only their current opponent's, as before.
 _Note:_ added outside the plan (2026-12-15).
 
+✅ **E26.40 — The current round tab** · S · Deps: E26.25 — while an event is being played, the latest
+round's tab reads "Current Round" and carries the player's match card, with its reporting, above the
+pairings. _AC:_ a player can see their table and report from the round tab; Event Info still shows the
+card.
+_Note:_ added outside the plan (2026-12-15).
+
+✅ **E26.41 — Re-pair a top-cut round** · S · Deps: E26.14, E26.35 — the organizer's re-pair button
+now covers the cut as well as Swiss: the latest round is replaced whole while nobody has reported in
+it. Re-pairing the cut's first round takes its seeds from the standings again, so a drop is honoured.
+_AC:_ a cut round with a reported result cannot be re-paired.
+_Note:_ added outside the plan (2026-12-18).
+
 _Removed (2026-10-13):_ E26.29, scheduled jobs, because nothing in a run is timed; and E26.30, looking
 for a game, tabled until running events ships (§28). Their IDs are not reused.
 
@@ -2195,7 +2207,7 @@ can start today, in rough order of how much it unblocks.
   417 decklists, against the 3 in `fixtures/archetype-map/`.
 - E22.4, E22.6, E22.7, E15.4 — issue templates, the fifteen ADRs (`docs/adr/` holds only its README),
   linking the module-doc index, and finishing `CONTRIBUTING.md`.
-- **E26 — running events on the site** is merged to main, 36 of 37 stories. What is left needs a
+- **E26 — running events on the site** is merged to main, 38 of 39 stories. What is left needs a
   person or a device rather than code: E26.31 in the Supabase dashboard; the _Outstanding:_ checks
   on E26.23, E26.24 and E26.28 on an Android phone and an iPhone; and production's VAPID keys in
   Vercel.
@@ -2262,6 +2274,6 @@ The eight parallel streams from §18 are open; the backlog has stopped being a q
 |      |         |      | E23  | 18      | 17   |
 |      |         |      | E24  | 8       | 7    |
 |      |         |      | E25  | 8       | 6    |
-|      |         |      | E26  | 37      | 36   |
+|      |         |      | E26  | 39      | 38   |
 
-**293 of 365 stories done across 26 epics.**
+**295 of 367 stories done across 26 epics.**
