@@ -322,6 +322,12 @@ export { suggestRounds } from "./runs/suggest-rounds/index";
 export { maxSwissRounds } from "./runs/swiss-capacity/index";
 export { bracketOrder, cutSeeds, nextCutRound, runCutSeeds } from "./runs/top-cut/index";
 export type { CutRound, CutRoundInput } from "./runs/top-cut/index";
+export { checkManualPairings, cutRoundChoices } from "./runs/manual-pairings/index";
+export type {
+  CutRoundChoices,
+  ManualPairingProblem,
+  ManualRow,
+} from "./runs/manual-pairings/index";
 export { canEndSwiss, canMoveRun, runMoves } from "./runs/run-state/index";
 export type { RunMove, RunMoveRefusal, RunProgress } from "./runs/run-state/index";
 export { runEntrantHandle, toParsedEvent } from "./runs/to-parsed-event/index";

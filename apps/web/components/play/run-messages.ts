@@ -1,4 +1,4 @@
-import type { RunDetailsProblem, RunMoveRefusal } from "@ps/core";
+import type { ManualPairingProblem, RunDetailsProblem, RunMoveRefusal } from "@ps/core";
 
 /** Refusals the run page's own actions raise, beside core's. */
 type RunPageProblem =
@@ -23,7 +23,7 @@ type RunPageProblem =
 
 /** What a refused run form or move means, in the site's voice. Codes come from `core/runs`. */
 export const RUN_ERRORS: Readonly<
-  Record<RunDetailsProblem | RunMoveRefusal | RunPageProblem, string>
+  Record<RunDetailsProblem | RunMoveRefusal | ManualPairingProblem | RunPageProblem, string>
 > = {
   "no-handle": "Set a handle on your profile first.",
   "registration-closed": "Registration is not open.",
@@ -41,6 +41,10 @@ export const RUN_ERRORS: Readonly<
   "not-running": "That is done while the event is being played.",
   "swiss-rounds-done": "Every Swiss round has been paired.",
   "round-has-results": "A result is in, so this round can no longer be re-paired.",
+  "pairings-empty": "Pair at least one player.",
+  "pairings-twice": "A player is in two pairings.",
+  "pairings-ineligible": "One of those players can't play this round.",
+  "pairings-missing": "Everyone still in the top cut needs a pairing.",
   "result-refused": "Only the organizer can change a confirmed result.",
   "result-invalid": "That result isn't allowed here.",
   "no-pairing-without-rematch": "No pairing avoids a rematch. End the Swiss here instead.",

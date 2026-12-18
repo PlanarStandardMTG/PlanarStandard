@@ -1,4 +1,12 @@
-import { canEndSwiss, canMoveRun, MAX_TOP_CUT, roundTitles, runStandings } from "@ps/core";
+import {
+  canEndSwiss,
+  canMoveRun,
+  cutRoundChoices,
+  MAX_TOP_CUT,
+  roundTitles,
+  runCutSeeds,
+  runStandings,
+} from "@ps/core";
 import type { PostedRunPairing } from "@ps/contracts";
 import {
   getEntrantArenaUsername,
@@ -14,6 +22,7 @@ import { notFound } from "next/navigation";
 import { PRIMARY, QUIET, SECONDARY } from "@/components/play/button";
 import { EntrantList } from "@/components/play/entrant-list";
 import { EventTabs } from "@/components/play/event-tabs";
+import { HandPairings } from "@/components/play/hand-pairings";
 import { LiveRefresh } from "@/components/play/live-refresh";
 import { MyMatch } from "@/components/play/my-match";
 import { PlayNotice } from "@/components/play/notice";
@@ -36,6 +45,7 @@ import {
   finishRunAction,
   moveRunAction,
   pairCutRoundAction,
+  pairCutRoundByHandAction,
   pairRoundAction,
   startRunAction,
 } from "../actions";
@@ -159,6 +169,21 @@ export default async function RunPage({
     pairings.every(
       (p) => p.roundId !== latest.id || p.p2EntrantId === null || p.status === "pending",
     );
+
+  const handPairing =
+    viewer?.profile.role === "admin" &&
+    unplayed &&
+    run.state === "top_cut" &&
+    latest?.kind === "elimination";
+  const earlierCut = position.cutPairings.filter((p) => p.round < (latest?.number ?? 0));
+  const handChoices = handPairing
+    ? cutRoundChoices({
+        seeds: runCutSeeds(view.standings, run.topCut, earlierCut),
+        entrants,
+        pairings: earlierCut,
+        round: latest.number,
+      })
+    : null;
 
   const myMatch = mine !== null && playing && (
     <MyMatch
@@ -356,6 +381,15 @@ export default async function RunPage({
                   )
                 )}
               </div>
+              {handChoices !== null && latest !== undefined && (
+                <HandPairings
+                  runId={run.id}
+                  action={pairCutRoundByHandAction}
+                  pairings={pairings.filter((p) => p.roundId === latest.id)}
+                  eligible={handChoices.eligible}
+                  entrants={entrants}
+                />
+              )}
               {playing && latest !== undefined && (
                 <WaitingOn
                   runId={run.id}

@@ -5,6 +5,8 @@ import {
   canEndSwiss,
   canMoveRun,
   checkContactNames,
+  checkManualPairings,
+  cutRoundChoices,
   checkRunDetails,
   gamesFromChoice,
   nextCutRound,
@@ -566,6 +568,54 @@ export async function pairCutRoundAction(form: FormData): Promise<never> {
   await notifyRoundPaired(runId, number);
   revalidatePath(back);
   redirect(`${back}?round=${number}&done=${repair ? "repaired" : "paired"}`);
+}
+
+/**
+ * An admin pairs the latest cut round by hand while nobody has reported in it, for the
+ * edge cases the bracket gets wrong. Rows arrive as `p1-<i>` and `p2-<i>`.
+ */
+export async function pairCutRoundByHandAction(form: FormData): Promise<never> {
+  await requireRole("admin");
+  const runId = form.get("runId")?.toString() ?? "";
+  const back = `/play/events/${runId}`;
+  const client = await createSessionClient();
+  const view = await loadRun(client, runId);
+  if (view === null) redirect("/play");
+  const { run, entrants, rounds, standings, position } = view;
+  const latest = rounds.at(-1);
+  if (run.state !== "top_cut" || latest?.kind !== "elimination") {
+    redirect(`${back}?error=not-a-move`);
+  }
+
+  const earlier = position.cutPairings.filter((p) => p.round < latest.number);
+  const choices = cutRoundChoices({
+    seeds: runCutSeeds(standings, run.topCut, earlier),
+    entrants,
+    pairings: earlier,
+    round: latest.number,
+  });
+  const picked = (key: string) => form.get(key)?.toString() || null;
+  const rows = Array.from({ length: Number(form.get("rows")) || 0 }, (_, i) => ({
+    p1: picked(`p1-${i}`),
+    p2: picked(`p2-${i}`),
+  }));
+  const result = checkManualPairings(rows, choices);
+  if (!result.ok) redirect(`${back}?error=${result.reason}`);
+
+  try {
+    await postRunRound(
+      client,
+      runId,
+      { number: latest.number, kind: "elimination" },
+      result.pairings,
+    );
+  } catch (cause) {
+    if (String(cause).includes("cannot be re-paired")) redirect(`${back}?error=round-has-results`);
+    throw cause;
+  }
+  await notifyRoundPaired(runId, latest.number);
+  revalidatePath(back);
+  redirect(`${back}?round=${latest.number}&done=repaired`);
 }
 
 /**
